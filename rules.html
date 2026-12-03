@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GraFeeti rules &mdash; how the graffiti running game works</title>
+<meta name="description" content="The official GraFeeti rulebook: how pins, walls, street cred, points, the Local bonus, Explorer pins, XP, crews and monthly resets work in the graffiti running game. Last updated December 2, 2026.">
+<link rel="canonical" href="https://keeno721-maker.github.io/graffiti-legal/rules.html">
+<meta property="og:title" content="GraFeeti rules: how the graffiti running game works">
+<meta property="og:description" content="Pins, walls, street cred, points, Explorer pins, XP and crews, explained.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://keeno721-maker.github.io/graffiti-legal/rules.html">
+<style>
+  :root { --teal:#1D9E75; --amber:#F59E0B; --ink:#0B0B0B; --panel:#141414; --line:#262626; --muted:#A5A5A5; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--ink); color:#fff;
+         font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+         -webkit-font-smoothing:antialiased; }
+  main { max-width:760px; margin:0 auto; padding:40px 22px 80px; }
+  a { color:var(--teal); }
+  .top { font-size:14px; margin-bottom:28px; }
+  h1 { font-size:clamp(28px,5vw,40px); line-height:1.15; margin:0 0 8px; }
+  .stamp { color:var(--muted); font-size:14px; margin:0 0 30px; }
+  .stamp b { color:#fff; }
+  h2 { font-size:24px; margin:44px 0 14px; padding-top:18px; border-top:1px solid var(--line); }
+  h3 { font-size:18px; margin:26px 0 8px; color:var(--amber); }
+  p, li { color:#E6E6E6; }
+  ul { padding-left:20px; } li { margin:6px 0; }
+  .glance { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:22px 24px; }
+  .glance ol { margin:0; padding-left:22px; } .glance li { margin:10px 0; }
+  table { width:100%; border-collapse:collapse; margin:10px 0; }
+  td, th { border:1px solid var(--line); padding:8px 10px; text-align:left; font-size:15px; }
+  th { color:var(--muted); font-weight:600; }
+  .note { color:var(--muted); font-size:14px; }
+  .toc { columns:2; font-size:15px; } .toc a { color:#fff; }
+  footer { margin-top:50px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+
+<p class="top"><a href="./">&larr; GraFeeti home</a></p>
+
+<h1>GraFeeti rules</h1>
+<p class="stamp">
+  <b>Last updated: December 2, 2026.</b> These rules apply from December 1, 2026 onward.<br>
+  GraFeeti (spelled with two e&rsquo;s) is a free graffiti running game for iPhone and Apple Watch.
+  If the rules change, this page changes and the date above moves.
+</p>
+
+<h2 id="glance" style="border-top:none;margin-top:10px;padding-top:0">The game at a glance</h2>
+<div class="glance">
+  <ol>
+    <li><b>Pins are on the map.</b> Every pin sits on a real street. Each pin has a <b>wall</b>.</li>
+    <li><b>Run past pins.</b> Start a run and pass within about 250 feet of a pin to hit it. Hit as many as you like.</li>
+    <li><b>Your run turns into street cred.</b> 100 cred for every mile, split evenly across the pins you hit (you can move it around).</li>
+    <li><b>Cred decides who owns each wall.</b> Come back on more days and your cred grows; stay away a week and it fades.</li>
+    <li><b>The top 3 on a wall score points</b> (5, 3, 1) and the <b>top 5 get their graffiti tag painted on it</b>.</li>
+    <li><b>Points rank the month.</b> New pins drop and points reset on the 1st of every month, so everyone starts even.</li>
+  </ol>
+</div>
+<p class="note">Speed doesn&rsquo;t matter: a mile is a mile, fast or slow. Showing up often beats running far once.</p>
+
+<h2>Full rulebook</h2>
+<div class="toc">
+  <a href="#pins">1. Pins and walls</a><br>
+  <a href="#runs">2. Runs</a><br>
+  <a href="#split">3. Putting your run on pins</a><br>
+  <a href="#cred">4. Street cred</a><br>
+  <a href="#points">5. Points and the leaderboard</a><br>
+  <a href="#local">6. Visitor and Local</a><br>
+  <a href="#explorer">7. Explorer pins</a><br>
+  <a href="#xp">8. XP and ranks</a><br>
+  <a href="#walls">9. On a wall</a><br>
+  <a href="#tags">10. Your tag</a><br>
+  <a href="#crews">11. Crews</a><br>
+  <a href="#map">12. Reading the map</a><br>
+  <a href="#watch">13. Running with a watch</a><br>
+  <a href="#monthly">14. Monthly reset</a><br>
+  <a href="#fair">15. Fair play</a>
+</div>
+
+<h2 id="pins">1. Pins and walls</h2>
+<ul>
+  <li>A <b>pin</b> is a spot on the map, always on a real, runnable street taken from OpenStreetMap. Pins are never placed on highways, restricted land or military bases.</li>
+  <li>Every pin has a <b>wall</b>: the brick wall you see when you tap the pin. The wall shows who owns that pin right now and their graffiti tags.</li>
+  <li>Pins are spread across the map on a grid of hexagons about a mile across, so every neighbourhood has some.</li>
+</ul>
+
+<h2 id="runs">2. Runs</h2>
+<ul>
+  <li>Start a run in the app (or on your Apple Watch or Garmin). GPS tracks the whole thing.</li>
+  <li>Pass within <b>about 250 feet</b> (75 meters) of a pin to hit it. Your phone buzzes. You can hit as many pins as you want in one run.</li>
+  <li>Stop the run at the end of your whole run, not at each pin.</li>
+  <li>Runs shorter than <b>0.5 miles</b> can&rsquo;t be put on pins.</li>
+  <li>Moving faster than <b>about 12 mph</b> pauses your miles. GraFeeti is for runs on foot.</li>
+  <li>Your run history always shows your real miles; nothing there is ever adjusted.</li>
+</ul>
+
+<h2 id="split">3. Putting your run on pins</h2>
+<ul>
+  <li>When you finish, your miles are <b>split evenly</b> across every pin you hit.</li>
+  <li>Tap <b>Adjust split</b> to move miles yourself and focus on the pins you care about.</li>
+  <li>More miles on a pin means more street cred there. Spread too thin and you may not top any of them.</li>
+</ul>
+
+<h2 id="cred">4. Street cred</h2>
+<p>Street cred is the score on each pin. It decides the order on that pin&rsquo;s wall.</p>
+<table>
+  <tr><th>Rule</th><th>Amount</th></tr>
+  <tr><td>Each mile you put on a pin</td><td>100 cred on that pin</td></tr>
+  <tr><td>Each extra day you come back to a pin (once per pin per day, no cap; your first visit doesn&rsquo;t count)</td><td>+15 cred</td></tr>
+  <tr><td>Away from a pin for 7 days or more</td><td>Your cred there fades 2% a day until you come back</td></tr>
+  <tr><td>Miles put on an Explorer pin</td><td>Never fade</td></tr>
+  <tr><td>Pace</td><td>No effect. Fast or slow, a mile is 100 cred.</td></tr>
+</table>
+<h3>Example</h3>
+<p>You put 7.7 miles on a pin across 14 different days: 770 cred, plus 13 return days &times; 15 = 195. Total <b>965</b>.
+A rival ran 8 miles past it in one go and never came back: 800, and it starts fading after 7 days. You hold the wall.</p>
+
+<h2 id="points">5. Points and the leaderboard</h2>
+<ul>
+  <li>Each pin ranks its runners by street cred. The top three score <b>points</b>:
+    <b>1st = 5</b>, <b>2nd = 3</b>, <b>3rd = 1</b>.</li>
+  <li><b>Local bonus:</b> +1 point for each pin you&rsquo;re a Local on (see section 6).</li>
+  <li>Your points for the month are your leaderboard score. The leaderboard can be filtered by month, state, county, crew and people you follow.</li>
+  <li><b>Ties:</b> most 1st places (🥇) wins. Still tied, most miles run that month.</li>
+  <li>Points reset on the 1st of every month.</li>
+</ul>
+
+<h2 id="local">6. Visitor and Local</h2>
+<ul>
+  <li>Each different day you hit a pin in a month counts as a visit. Days you hit it with no miles on it still count.</li>
+  <li><b>1 or 2 days:</b> you&rsquo;re a Visitor there. The wall shows your stamps (●●○).</li>
+  <li><b>3 or more days:</b> you&rsquo;re a <b>Local</b> 🏠 and earn +1 point, once per pin each month.</li>
+</ul>
+
+<h2 id="explorer">7. Explorer pins</h2>
+<ul>
+  <li>Any pin <b>about 1&frac12; miles or more from where you started that run</b> is an Explorer pin.</li>
+  <li>To be exact: the map is made of hexagons about a mile across, and Explorer starts outside the hexagon you started in and the six around it.</li>
+  <li>It&rsquo;s measured from where you press Start, every run, not from your home. Start somewhere new and the boundary moves with you.</li>
+  <li>Explorer miles <b>never fade</b>, even if you never come back.</li>
+  <li>Explorer pins count double for XP (section 8).</li>
+</ul>
+
+<h2 id="xp">8. XP and ranks</h2>
+<p>XP is your lifetime level. It never resets and never affects the leaderboard.</p>
+<ul>
+  <li>100 XP per mile you run. Every run counts.</li>
+  <li>Each pin you hit boosts that run&rsquo;s XP, up to double. Explorer pins boost it twice as much.</li>
+  <li>A run that hits no pins earns half.</li>
+  <li>+250 XP the first time you hit a pin each month.</li>
+</ul>
+<p>Ranks, lowest to highest: Toy, Scribbler, Tagger, Writer, Piecer, Bomber, Burner, Veteran, All City, King.</p>
+
+<h2 id="walls">9. On a wall</h2>
+<ul>
+  <li>Tap any pin to open its wall. The <b>top 5</b> runners&rsquo; graffiti tags are painted on it, 1st biggest.</li>
+  <li>Switch between <b>Runners</b> and <b>Crews</b> (tap the switch above the wall) to see the same wall ranked by crew.</li>
+  <li><b>Props:</b> hold a runner&rsquo;s name to give 🫡 for their miles or 🎨 for their tag, once per runner per pin each month.</li>
+  <li><b>Call outs:</b> call out anyone above you on a pin. One open call out at a time; it lasts 7 days. Pass them in time to win it.</li>
+  <li>⚡ marks the fastest run past that pin this month (whole-run average pace, runs of 1 mile or more).</li>
+  <li>Past months&rsquo; walls can be opened to see how they ended.</li>
+</ul>
+
+<h2 id="tags">10. Your tag</h2>
+<ul>
+  <li>Your tag is the art that goes up on every wall where you&rsquo;re in the top 5. Make it in <b>Tag Studio</b> from your page.</li>
+  <li>Spray paint, graffiti lettering, stamps, or bring in a picture (for example one made with ChatGPT). Pictures lose their background automatically so the brick shows through.</li>
+  <li>Tags must follow the app&rsquo;s content rules; any tag or crew can be reported from inside the app.</li>
+</ul>
+
+<h2 id="crews">11. Crews</h2>
+<ul>
+  <li>A crew is your school or club. It shows as a badge next to your name and never changes your own points.</li>
+  <li>A crew&rsquo;s cred on a wall is its runners&rsquo; cred there added up. The top 5 crews&rsquo; tags go up on the Crews side of the wall.</li>
+  <li>Pick your crew from your page. Your first pick is free; after that you can switch once every 30 days (with an hour to undo a misclick).</li>
+  <li>You can start a new crew with a name, a short badge and a tag. You join it right away; everyone else sees it once it&rsquo;s approved.</li>
+</ul>
+
+<h2 id="map">12. Reading the map</h2>
+<ul>
+  <li><b>Gold / silver / bronze:</b> you&rsquo;re 1st / 2nd / 3rd on that pin.</li>
+  <li><b>Teal:</b> you&rsquo;ve visited, no medal yet. <b>Hollow ring:</b> you haven&rsquo;t been there yet.</li>
+  <li><b>Dusty dashed ring:</b> nobody has hit it in 14 days. Wide open.</li>
+  <li><b>Flashing magenta:</b> someone hit it in the last hour.</li>
+  <li><b>Hexagons</b> (optional, in Map options): shaded darker the more of that area is yours.</li>
+  <li><b>Hot spots</b> appear when you zoom way out: where people hit pins in the last 7 days.</li>
+</ul>
+
+<h2 id="watch">13. Running with a watch</h2>
+<ul>
+  <li><b>Apple Watch</b> and <b>Garmin</b> are supported. The watch keeps its own copy of the month&rsquo;s pins and can run without your phone.</li>
+  <li>Open GraFeeti on your phone once each month with the watch nearby so it gets the new pins.</li>
+  <li>After the run, open the phone app; the run transfers over and you put its miles on pins there.</li>
+</ul>
+
+<h2 id="monthly">14. Monthly reset</h2>
+<ul>
+  <li>A fresh set of pins drops on the 1st of every month.</li>
+  <li>Points, cred and walls start over with the new pins. XP and your run history carry over.</li>
+  <li>Past months stay viewable: their leaderboards, winners and final walls.</li>
+</ul>
+
+<h2 id="fair">15. Fair play</h2>
+<ul>
+  <li>Runs are on foot. Moving faster than about 12 mph pauses your miles.</li>
+  <li>Offensive tags, names or crews can be reported and blocked from inside the app.</li>
+</ul>
+
+<footer>
+  <p><b>Last updated: December 2, 2026.</b> Rules in effect from December 1, 2026.</p>
+  <p><a href="./">Home</a> &middot; <a href="support.html">Support</a> &middot; <a href="privacy.html">Privacy</a></p>
+  <p>Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+</footer>
+
+</main>
+</body>
+</html>

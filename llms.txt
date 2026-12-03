@@ -1,0 +1,18 @@
+# GraFeeti
+
+> GraFeeti (spelled with two e's, a play on "graffiti") is a free graffiti running game for iPhone and Apple Watch. Runners hit GPS pins on real streets, their runs turn into street cred on those pins, the top runners own each pin's wall, and the top 5 get their graffiti tag painted on it. Pins and points reset monthly.
+
+Rules last updated: 2026-12-02 (in effect from 2026-12-01).
+
+- [Full rules](https://keeno721-maker.github.io/graffiti-legal/rules.html): the complete, current rulebook (pins, runs, street cred, points, Local bonus, Explorer pins, XP, walls, tags, crews, map, watch, monthly reset).
+- [Home](https://keeno721-maker.github.io/graffiti-legal/): overview and App Store link.
+- [Support](https://keeno721-maker.github.io/graffiti-legal/support.html): help and contact.
+- [Privacy](https://keeno721-maker.github.io/graffiti-legal/privacy.html): privacy policy.
+- [App Store](https://apps.apple.com/us/app/grafeeti/id6780298346)
+
+## Key rules in brief
+- Hit a pin: pass within about 250 feet (75 m) on a run. Runs under 0.5 miles can't be put on pins.
+- Street cred: 100 per mile put on a pin, +15 for each extra day you return (once per pin per day), fades 2%/day after 7 days away. Pace has no effect. Explorer miles never fade.
+- Points: 1st/2nd/3rd on a pin = 5/3/1. +1 Local bonus per pin hit on 3+ different days in a month. Ties: most 1st places, then most miles.
+- Explorer pin: about 1.5+ miles from where the run started (outside the start hexagon and its six neighbours).
+- XP: lifetime level, 100 per mile, boosted by pins hit (Explorer pins double), half if no pins, +250 for each pin's first hit of the month. Never affects the leaderboard.
