@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GraFeeti live map &mdash; every wall, who's running where</title>
+<meta name="description" content="The live GraFeeti map: every wall in the graffiti running game, how much street cred is on it, how many runners are fighting for it, and which ones are still up for grabs.">
+<link rel="canonical" href="https://keeno721-maker.github.io/graffiti-legal/map.html">
+<meta property="og:title" content="GraFeeti live map">
+<meta property="og:description" content="Which walls are hot, which are quiet, and which could be yours.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+  :root { --teal:#1D9E75; --amber:#F59E0B; --ink:#0B0B0B; --panel:#141414; --line:#262626; --muted:#A5A5A5;
+          --hot:#FF2D95; --active:#F59E0B; --quiet:#B8B2A6; --open:#5EF2C0; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--ink); color:#fff;
+    font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  header { display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:12px 16px; border-bottom:1px solid var(--line); }
+  header a.home { color:#fff; font-weight:800; text-decoration:none; font-size:18px; }
+  header .sub { color:var(--muted); font-size:13px; flex:1; min-width:180px; }
+  header .btn { background:var(--teal); color:#fff; text-decoration:none; font-weight:700; padding:8px 16px; border-radius:999px; font-size:14px; }
+  #wrap { position:relative; height:calc(100% - 62px); }
+  #map { position:absolute; inset:0; }
+  .panel { position:absolute; z-index:1000; background:rgba(20,20,20,.94); border:1px solid var(--line); border-radius:14px; padding:12px 14px; }
+  #legend { left:12px; bottom:22px; font-size:13px; max-width:270px; }
+  #legend .row { display:flex; align-items:center; gap:8px; margin:5px 0; cursor:pointer; user-select:none; }
+  #legend .row.off { opacity:.35; }
+  #legend .dot { width:14px; height:14px; border-radius:50%; flex:none; }
+  #legend .n { margin-left:auto; color:var(--muted); font-variant-numeric:tabular-nums; }
+  #legend .hint { color:var(--muted); font-size:11px; margin-top:6px; }
+  #status { right:12px; top:12px; font-size:12px; color:var(--muted); max-width:260px; }
+  #find { right:12px; bottom:22px; padding:10px 14px; cursor:pointer; font-weight:700; color:#fff; }
+  .leaflet-popup-content-wrapper { background:#141414; color:#fff; border-radius:14px; }
+  .leaflet-popup-tip { background:#141414; }
+  .leaflet-popup-content { margin:12px 14px; font-size:14px; }
+  .pop h3 { margin:0 0 2px; font-size:16px; } .pop .where { color:var(--muted); font-size:12px; margin-bottom:8px; }
+  .pop .tag { display:inline-block; font-size:11px; font-weight:800; letter-spacing:.5px; padding:2px 8px; border-radius:999px; margin-bottom:8px; color:#0B0B0B; }
+  .pop .stat { margin:3px 0; } .pop b { color:#fff; }
+  .pop a { display:inline-block; margin-top:8px; color:#fff; background:var(--teal); padding:6px 12px; border-radius:999px; text-decoration:none; font-weight:700; font-size:13px; }
+  .leaflet-container a.leaflet-popup-close-button { color:#aaa; }
+  .leaflet-container { background:#1b1b1b; }
+  /* Dark, muted map: invert + rotate keeps water/parks recognisable but dark;
+     grayscale takes the busy colours out. Only the tiles, never the walls. */
+  .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) grayscale(0.85) brightness(0.8) contrast(0.9); }
+</style>
+</head>
+<body>
+<header>
+  <a class="home" href="./">GraFeeti</a>
+  <span class="sub" id="sub">Live map &middot; loading this month&rsquo;s walls&hellip;</span>
+  <a class="btn" href="https://apps.apple.com/us/app/grafeeti/id6780298346">Get the app</a>
+</header>
+<div id="wrap">
+  <div id="map"></div>
+  <div id="legend" class="panel">
+    <div class="row" data-k="hot"><span class="dot" style="background:var(--hot)"></span>Hot &mdash; hit in the last day<span class="n" id="n-hot">&ndash;</span></div>
+    <div class="row" data-k="active"><span class="dot" style="background:var(--active)"></span>Active &mdash; claimed, hit lately<span class="n" id="n-active">&ndash;</span></div>
+    <div class="row" data-k="quiet"><span class="dot" style="background:var(--quiet)"></span>Quiet &mdash; nobody in 14 days<span class="n" id="n-quiet">&ndash;</span></div>
+    <div class="row" data-k="open"><span class="dot" style="border:2px solid var(--open)"></span>Open &mdash; this could be yours<span class="n" id="n-open">&ndash;</span></div>
+    <div class="hint">Tap a type to hide it. Tap a wall for its cred and runners.</div>
+  </div>
+  <div id="status" class="panel">Loading&hellip;</div>
+  <div id="find" class="panel">&#9678; Near me</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+// Reads the same public data the app shows (public key, read-only). No
+// usernames are requested: per wall it only fetches cred and a runner count.
+const SB_URL = 'https://qasgrkdqyzdvypeoycgk.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFhc2dya2RxeXpkdnlwZW95Y2drIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEzNDMwNTgsImV4cCI6MjA5NjkxOTA1OH0.NvGzOimLBrCL1CU6_Zsgm0ClWaEaOPAzCAsR8MU9OnM';
+const APP = 'https://apps.apple.com/us/app/grafeeti/id6780298346';
+const DAY = 86400000;
+const COLORS = { hot:'#FF2D95', active:'#F59E0B', quiet:'#B8B2A6', open:'#5EF2C0' };
+const LABELS = { hot:'HOT RIGHT NOW', active:'ACTIVE', quiet:'GOING QUIET', open:'THIS COULD BE YOURS' };
+
+const now = new Date();
+const MONTH_LABEL = now.toLocaleString('en-US', { month:'long', year:'numeric' });
+const MONTH_START = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-01';
+
+async function sb(path, body) {
+  const r = await fetch(SB_URL + '/rest/v1/' + path, {
+    method: body ? 'POST' : 'GET',
+    headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  if (!r.ok) throw new Error(path.split('?')[0] + ' ' + r.status);
+  return r.json();
+}
+// Server responses stop at 1,000 rows, so read in pages until a short one.
+async function paged(path, body) {
+  const out = [];
+  for (let page = 0; page < 40; page++) {
+    const rows = await sb(path + (path.includes('?') ? '&' : '?') + 'limit=1000&offset=' + page * 1000, body);
+    out.push(...rows);
+    if (rows.length < 1000) break;
+  }
+  return out;
+}
+function ago(ms) {
+  if (!ms) return null;
+  const d = (Date.now() - ms) / DAY;
+  if (d < 1/24) return 'in the last hour';
+  if (d < 1) return Math.round(d * 24) + ' hours ago';
+  if (d < 2) return 'yesterday';
+  return Math.round(d) + ' days ago';
+}
+function serverTime(s) {   // timestamps come back without a zone; they are UTC
+  if (!s) return null;
+  const t = /[zZ]|[+-]\d\d:?\d\d$/.test(s) ? s : s.replace(' ', 'T') + 'Z';
+  const ms = Date.parse(t);
+  return isNaN(ms) ? null : ms;
+}
+
+// Pure: wall -> type. Kept separate so it can be checked on its own.
+function classify(w) {
+  if (!w.runners) return 'open';
+  if (w.last && Date.now() - w.last < DAY) return 'hot';
+  if (!w.last) return 'quiet';
+  return 'active';
+}
+
+const map = L.map('map', { preferCanvas: true, zoomControl: true }).setView([42.36, -71.06], 12);
+// Standard OpenStreetMap tiles (free, no key), turned dark and grey in the
+// browser (CSS filter on the tile layer only) so the walls are the brightest
+// thing on screen. CARTO's dark tiles now need an API key, so not those.
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+}).addTo(map);
+const layers = { hot: L.layerGroup().addTo(map), active: L.layerGroup().addTo(map),
+                 quiet: L.layerGroup().addTo(map), open: L.layerGroup().addTo(map) };
+
+function popupHtml(w) {
+  const cred = Math.round(w.cred * 100).toLocaleString('en-US');
+  const where = [w.town, w.county ? w.county.replace(/^./, c => c.toUpperCase()) + ' County' : null].filter(Boolean).join(' · ');
+  let body;
+  if (w.type === 'open') {
+    body = '<div class="stat">Nobody has claimed this wall in ' + MONTH_LABEL.split(' ')[0] + ' yet.</div>'
+         + '<div class="stat">Run past it once and it&rsquo;s yours.</div>';
+  } else {
+    body = '<div class="stat"><b>' + cred + '</b> street cred on this wall</div>'
+         + '<div class="stat"><b>' + w.runners + '</b> ' + (w.runners === 1 ? 'runner' : 'runners') + ' fighting for it</div>'
+         + (w.last ? '<div class="stat">Last hit ' + ago(w.last) + '</div>' : '<div class="stat">No hits in the last 14 days</div>');
+  }
+  return '<div class="pop"><span class="tag" style="background:' + COLORS[w.type] + '">' + LABELS[w.type] + '</span>'
+       + '<h3>' + (w.name || 'A GraFeeti wall').replace(/</g, '&lt;') + '</h3><div class="where">' + where.replace(/</g, '&lt;') + '</div>'
+       + body + '<br><a href="' + APP + '">' + (w.type === 'open' ? 'Claim it in GraFeeti' : 'Take it in GraFeeti') + '</a></div>';
+}
+
+async function load() {
+  const status = document.getElementById('status');
+  try {
+    status.textContent = 'Loading this month’s walls…';
+    const sets = await sb('pin_sets?month_start=eq.' + MONTH_START + '&select=pins&limit=1');
+    const pins = (sets[0] && sets[0].pins || []).filter(p => p.active !== false);
+    if (!pins.length) throw new Error('no walls for ' + MONTH_LABEL + ' yet');
+
+    status.textContent = 'Loading cred and runners…';
+    // Only pin_id and cred: no usernames leave the server for this page.
+    const totals = await paged('rpc/grafeeti_pin_totals?select=pin_id,effective_miles&order=pin_id.asc', { p_month_label: MONTH_LABEL });
+    const agg = {};
+    totals.forEach(t => {
+      const a = agg[t.pin_id] || (agg[t.pin_id] = { cred: 0, runners: 0 });
+      a.cred += Number(t.effective_miles) || 0; a.runners += 1;
+    });
+
+    status.textContent = 'Loading recent activity…';
+    let last = {};
+    try {
+      const act = await paged('rpc/grafeeti_pin_activity?order=pin_id.asc', { p_days: 14 });
+      act.forEach(r => { last[r.pin_id] = serverTime(r.last_hit); });
+    } catch (e) { /* activity is a bonus; the map still works without it */ }
+
+    const counts = { hot: 0, active: 0, quiet: 0, open: 0 };
+    pins.forEach(p => {
+      const a = agg[p.id] || { cred: 0, runners: 0 };
+      const w = { ...p, cred: a.cred, runners: a.runners, last: last[p.id] || null };
+      w.type = classify(w);
+      counts[w.type]++;
+      const r = w.type === 'open' ? 4 : Math.min(12, 6 + Math.sqrt(w.runners) * 2);
+      // Hot walls get a soft glow behind them so they jump out.
+      if (w.type === 'hot') {
+        L.circleMarker([p.lat, p.lng], { radius: r + 7, stroke: false, fillColor: COLORS.hot,
+          fillOpacity: 0.25, interactive: false }).addTo(layers.hot);
+      }
+      L.circleMarker([p.lat, p.lng], {
+        radius: r,
+        color: w.type === 'open' ? COLORS.open : '#FFFFFF',      // white ring on claimed walls
+        weight: w.type === 'open' ? 1.5 : 1.5,
+        fillColor: COLORS[w.type],
+        fillOpacity: w.type === 'open' ? 0.15 : (w.type === 'quiet' ? 0.6 : 0.95),
+      }).bindPopup(() => popupHtml(w), { maxWidth: 260 }).addTo(layers[w.type]);
+    });
+    Object.keys(counts).forEach(k => { document.getElementById('n-' + k).textContent = counts[k].toLocaleString('en-US'); });
+    const claimed = pins.length - counts.open;
+    document.getElementById('sub').textContent = 'Live map · ' + MONTH_LABEL + ' · ' + claimed.toLocaleString('en-US')
+      + ' of ' + pins.length.toLocaleString('en-US') + ' walls claimed';
+    status.textContent = 'Live · updated ' + new Date().toLocaleTimeString('en-US', { hour:'numeric', minute:'2-digit' });
+  } catch (e) {
+    status.textContent = 'Couldn’t load the map right now (' + e.message + '). Try again in a minute.';
+  }
+}
+
+document.querySelectorAll('#legend .row').forEach(row => {
+  row.addEventListener('click', () => {
+    const k = row.dataset.k, on = map.hasLayer(layers[k]);
+    if (on) map.removeLayer(layers[k]); else map.addLayer(layers[k]);
+    row.classList.toggle('off', on);
+  });
+});
+document.getElementById('find').addEventListener('click', () => {
+  if (!navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition(p => map.setView([p.coords.latitude, p.coords.longitude], 14), () => {});
+});
+load();
+</script>
+</body>
+</html>
